@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.6cm,top=1.5cm,bottom=1.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont=Noto Sans CJK TC Bold]
+\setCJKsansfont{Noto Sans CJK TC}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,calc,arrows.meta,patterns,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{array}
+\definecolor{keyc}{RGB}{214,92,45}
+\definecolor{exc}{RGB}{40,120,70}
+\definecolor{prc}{RGB}{50,90,170}
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily 中二數學　第4章　多項式的因式分解}
+\rhead{\small\sffamily 學生筆記}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\linespread{1.2}
+\titleformat{\section}{\Large\bfseries\sffamily\color{keyc}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\newtcolorbox{keybox}[1][重點]{colback=orange!6,colframe=keyc,fonttitle=\bfseries\sffamily,title={#1},boxrule=0.8pt,arc=2mm,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{exbox}[1]{colback=white,colframe=exc,fonttitle=\bfseries\sffamily,title={#1},boxrule=0.6pt,arc=2mm,breakable,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{prbox}[1][即時練習]{colback=blue!4,colframe=prc,fonttitle=\bfseries\sffamily,title={#1},boxrule=0.6pt,arc=2mm,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{tipbox}{colback=yellow!10,colframe=yellow!60!black,boxrule=0.5pt,arc=2mm,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\ans}[1]{\underline{\underline{#1}}}
+\newcommand{\blank}{\underline{\hspace{1.6cm}}}
+\setlist{itemsep=1.5pt,topsep=1.5pt,leftmargin=1.4em}
+\begin{document}
+\section*{4.2\quad 利用平方差及完全平方的恆等式進行因式分解}
+
+\begin{keybox}[重點]
+第3章三條恆等式可\textbf{倒轉}寫成因式分解：
+\begin{itemize}
+\item $a^{2}-b^{2}=(a+b)(a-b)$\hfill（平方差）
+\item $a^{2}+2ab+b^{2}=(a+b)^{2}$\hfill（完全平方）
+\item $a^{2}-2ab+b^{2}=(a-b)^{2}$\hfill（完全平方）
+\end{itemize}
+\end{keybox}
+
+\subsection*{A. 平方差的恆等式}
+利用 $a^{2}-b^{2}=(a+b)(a-b)$。必須是\textbf{兩平方之差}。\\
+\small 注意：$a^{2}+b^{2}$ \textbf{不是}平方差；負號可先提取；係數／變數寫成平方；括號可作一項；分解後若仍有公因式要再提；可再配合併項。
+
+\begin{exbox}{例 1\quad 因式分解。（程度一）}
+\begin{minipage}[t]{0.32\linewidth}
+(a)\ $\begin{aligned}[t]
+&r^{2}-49\\
+&=(r+7)(r-7)
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+(b)\ $\begin{aligned}[t]
+&4-9t^{2}\\
+&=2^{2}-(3t)^{2}\\
+&=(2+3t)(2-3t)
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+(c)\ $\begin{aligned}[t]
+&36u^{2}-25v^{2}\\
+&=(6u)^{2}-(5v)^{2}\\
+&=(6u+5v)(6u-5v)
+\end{aligned}$
+\end{minipage}
+\end{exbox}
+
+\begin{exbox}{例 2\quad 因式分解。（先提公因式／負號；再配合併項）}
+\begin{minipage}[t]{0.48\linewidth}
+(a)\ $\begin{aligned}[t]
+&-2w^{2}+32\\
+&=2(16-w^{2})\\
+&=2(4+w)(4-w)
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+(b)\ $\begin{aligned}[t]
+&5x^{3}-45x\\
+&=5x(x^{2}-9)\\
+&=5x(x+3)(x-3)
+\end{aligned}$
+\end{minipage}\\[4pt]
+(c)\ $p^{2}-16q^{2}+3p-12q$\\
+$\begin{aligned}[t]
+&=(p^{2}-16q^{2})+(3p-12q)
+=(p+4q)(p-4q)+3(p-4q)
+=(p-4q)\bigl(p+4q+\blank\bigr)
+\end{aligned}$
+\end{exbox}
+
+\begin{tipbox}
+\textbf{小心}：(1) $a^{2}+b^{2}$ 不能用平方差。(2) 首項係負數時，可先調轉次序寫成「大減小」，再提正公因式。(3) 分解後檢查括號內是否仍有公因式。
+\end{tipbox}
+
+\subsection*{B. 完全平方的恆等式}
+$a^{2}+2ab+b^{2}=(a+b)^{2}$；\quad $a^{2}-2ab+b^{2}=(a-b)^{2}$。\\
+\small\textbf{須留意}：(i) $a^{2}$ 與 $b^{2}$ 項正負號必須\textbf{相同}；(ii) 中間項是 $+2ab$ 用 $(a+b)^{2}$，是 $-2ab$ 用 $(a-b)^{2}$。\\
+\textbf{三步驟：}(1) 辨認平方項；(2) 求 $+2ab$ 或 $-2ab$，檢查是否等於中間項；(3) 按恆等式寫成平方。\\
+可先提取公因式（含負公因式）；括號整體可當作一項；完全平方後可再配合併項。
+
+\begin{exbox}{例 3\quad 因式分解。（程度一）}
+\begin{minipage}[t]{0.32\linewidth}
+(a)\ $\begin{aligned}[t]
+&y^{2}+10y+25\\
+&=(y+5)^{2}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+(b)\ $\begin{aligned}[t]
+&9z^{2}-12z+4\\
+&=(3z)^{2}-2(3z)(2)+2^{2}\\
+&=(3z-2)^{2}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+(c)\ $\begin{aligned}[t]
+&4a^{2}+28ab+49b^{2}\\
+&=(2a)^{2}+2(2a)(7b)+(7b)^{2}\\
+&=(2a+7b)^{2}
+\end{aligned}$
+\end{minipage}
+\end{exbox}
+
+\begin{exbox}{例 4\quad 因式分解。（提公因式／括號作一項）}
+\begin{minipage}[t]{0.48\linewidth}
+(a)\ $\begin{aligned}[t]
+&-5h^{2}-20h-20\\
+&=-5(h^{2}+4h+4)\\
+&=-5(h+\blank)^{2}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+(b)\ $(4s-1)^{2}-10(4s-1)+25$\\
+$=(4s-1)^{2}-2(4s-1)(5)+5^{2}$\\
+$=\bigl[(4s-1)-\blank\bigr]^{2}=\blank$
+\end{minipage}
+\end{exbox}
+
+\begin{prbox}
+因式分解。（可在旁邊空位寫步驟）
+\begin{enumerate}
+\item $s^{2}-81$\hfill\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad
+\item $1-25c^{2}$
+\item $49m^{2}-16n^{2}$
+\item $-3d^{2}+48$
+\item $4k^{3}-36k$
+\item $16-(3f+1)^{2}$
+\item $g^{2}+14g+49$
+\item $25p^{2}-30pq+9q^{2}$
+\item $-2t^{2}+24t-72$
+\item $(2u+3)^{2}+8(2u+3)+16$
+\end{enumerate}
+\vspace{2pt}
+\noindent{\small 草稿區}\\
+\vspace{1.2cm}
+\end{prbox}
+
+\begin{tipbox}
+\textbf{自我檢查}
+\begin{itemize}
+\item 平方差：是否真的「兩平方之\textbf{差}」？$+$ 號不行。
+\item 完全平方：兩端平方項符號是否相同？中間項是否恰為 $\pm 2ab$？
+\item 有否先提公因式？分解後能否再提？可用展開驗算。
+\end{itemize}
+\end{tipbox}
+
+\vspace{4pt}
+\noindent\textcolor{gray}{\dotfill\ 答案\ \dotfill}
+\section*{\small 答案}
+\textbf{例 2：}(c) $3$；結果 $(p-4q)(p+4q+3)$\\[2pt]
+\textbf{例 4：}(a) $2$；$\;$(b) $5$；$\;(4s-6)^{2}$ 或 $4(2s-3)^{2}$\\[2pt]
+\textbf{即時練習：}
+1.\ $(s+9)(s-9)$\quad
+2.\ $(1+5c)(1-5c)$\quad
+3.\ $(7m+4n)(7m-4n)$\\
+4.\ $3(16-d^{2})=3(4+d)(4-d)$\quad
+5.\ $4k(k^{2}-9)=4k(k+3)(k-3)$\\
+6.\ $[4+(3f+1)][4-(3f+1)]=(5+3f)(3-3f)$ 或 $3(5+3f)(1-f)$\\
+7.\ $(g+7)^{2}$\quad
+8.\ $(5p-3q)^{2}$\quad
+9.\ $-2(t^{2}-12t+36)=-2(t-6)^{2}$\\
+10.\ $[(2u+3)+4]^{2}=(2u+7)^{2}$
+
+\end{document}

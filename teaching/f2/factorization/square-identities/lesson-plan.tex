@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.7cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont=Noto Sans CJK TC Bold]
+\setCJKsansfont{Noto Sans CJK TC}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{array}
+\definecolor{keyc}{RGB}{214,92,45}
+\definecolor{exc}{RGB}{40,120,70}
+\definecolor{prc}{RGB}{50,90,170}
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily 中二數學　第4章　多項式的因式分解}
+\rhead{\small\sffamily 教案}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.22}
+\titleformat{\section}{\large\bfseries\sffamily\color{keyc}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\newtcolorbox{infobox}[1][]{colback=orange!5,colframe=keyc,fonttitle=\bfseries\sffamily,title={#1},boxrule=0.7pt,arc=2mm,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\newtcolorbox{tipbox}{colback=yellow!10,colframe=yellow!60!black,boxrule=0.5pt,arc=2mm,left=5pt,right=5pt,top=3pt,bottom=3pt}
+\setlist{itemsep=2pt,topsep=2pt,leftmargin=1.5em}
+\begin{document}
+\section*{4.2\quad 利用平方差及完全平方的恆等式進行因式分解　教案}
+{\small 課本：《中學數學新思維》第二版 2A　第4章　建議：單節約 35–40 分鐘（A／B 可分兩節）}
+
+\begin{infobox}[學習目標]
+\begin{enumerate}
+\item 能把第3章三條恆等式\textbf{倒轉}寫成因式分解形式，並分辨何時用平方差、何時用完全平方。
+\item 能辨認\textbf{兩平方之差}，並用 $a^{2}-b^{2}=(a+b)(a-b)$ 因式分解（含係數、負號、括號作一項、再提公因式、配合併項）。
+\item 明白 $a^{2}+b^{2}$ \textbf{不是}平方差；首項係負數時，可先調轉次序寫成「大減小」，再提正公因式。
+\item 能按三步驟用完全平方恆等式因式分解：辨認平方項、核對 $\pm 2ab$、寫成平方；並處理負公因式與括號整體。
+\end{enumerate}
+\end{infobox}
+
+\section*{建議流程與時間}
+\begin{tabular}{|p{2.2cm}|p{10.8cm}|c|}
+\hline
+\textbf{時段} & \textbf{活動} & \textbf{約} \\
+\hline
+引入 & 溫習第3章展開：$(a+b)(a-b)=a^{2}-b^{2}$、$(a\pm b)^{2}$。倒轉寫成三條因式分解恆等式（筆記重點框）。問：$x^{2}+9$ 能用平方差嗎？ & 4 分 \\
+\hline
+A 辨認 & 講清「兩平方之差」；$a^{2}+b^{2}$ 不行。板書\textbf{例 1}（純平方／係數）。學生即場做練習 1–3。 & 7 分 \\
+\hline
+A 進階 & \textbf{例 2}：先提公因式／負號；再示範併項（例 2c）。練習 4–6。強調分解後仍可再提。 & 8 分 \\
+\hline
+B 辨認 & 列出兩條完全平方；強調 (i) 兩端同號 (ii) 中間 $\pm 2ab$。教三步驟。板書\textbf{例 3}。練習 7–8。 & 8 分 \\
+\hline
+B 進階 & \textbf{例 4}：負公因式；括號作一項。練習 9–10。用展開驗算。 & 7 分 \\
+\hline
+小結 & 對照 A／B 判斷口訣；預告本章完／下一章。家課：練習 4.2 程度一。 & 3 分 \\
+\hline
+\end{tabular}
+
+{\small ※ 若分兩節：第一節完成 A＋練習 1–6；第二節完成 B＋練習 7–10。}
+
+\section*{重點問題示範（對應學生筆記）}
+\begin{itemize}
+\item \textbf{例 1(b)} $4-9t^{2}=2^{2}-(3t)^{2}$：常數與係數都要寫成平方。
+\item \textbf{例 2(a)} $-2w^{2}+32=2(16-w^{2})$：先提正公因式，令括號內成「大減小」。
+\item \textbf{例 2(c)}：先平方差得 $(p+4q)(p-4q)$，再與 $3(p-4q)$ 併項提 $(p-4q)$。
+\item \textbf{例 3(b)}：核對中間項 $-12z=-2(3z)(2)$，才寫 $(3z-2)^{2}$。
+\item \textbf{例 4(a)}：先提 $-5$，括號內成完全平方 $(h+2)^{2}$。
+\item \textbf{例 4(b)}：把 $(4s-1)$ 當 $a$、$5$ 當 $b$，得 $(4s-6)^{2}$；可再寫 $4(2s-3)^{2}$。
+\end{itemize}
+
+\section*{常見錯誤與教學提示}
+\begin{tipbox}
+\begin{itemize}
+\item \textbf{誤用平方差於和}：如把 $x^{2}+16$ 寫成 $(x+4)(x-4)$——請學生展開還原對照。
+\item \textbf{符號／次序}：見到 $-a^{2}+b^{2}$ 忘記先提負號或調換為 $b^{2}-a^{2}$。
+\item \textbf{完全平方未核對中間項}：只看兩端是平方就寫 $(a\pm b)^{2}$，中間未必是 $\pm 2ab$（例如 $x^{2}+5x+4$ 不是完全平方）。
+\item \textbf{兩端異號}：$x^{2}+2x-1$ 等不能用完全平方恆等式。
+\item \textbf{未提齊}：如 $4k^{3}-36k$ 只寫到 $4k(k^{2}-9)$ 就停。
+\item 程度較弱班可第一節只做例 1–2＋練習 1–5；完全平方留第二節。
+\item 筆記即時練習答案在點線下方，可先遮住再對。
+\end{itemize}
+\end{tipbox}
+
+\section*{教材與延伸}
+\begin{itemize}
+\item 學生用：本節「學生筆記」PDF／Word（約 2 頁）。Canva 可編輯版稍後補上。
+\item 課本練習：練習 4.2 程度一可作家課；程度二作加強或第二節。
+\item 下一節：本章完／下一章（代數分式與公式）。
+\end{itemize}
+
+\end{document}
