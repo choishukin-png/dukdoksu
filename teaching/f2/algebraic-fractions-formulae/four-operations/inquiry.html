@@ -1,0 +1,560 @@
+<!--
+  課題：5.2 代數分式的四則運算（探究）
+  級別：中二數學 · 第5章 代數分式與公式
+  日期：2026-12-17
+  單一自包含離線 HTML，無外連 CDN。
+-->
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>代數分式的四則運算探究 — 中二 第5章 代數分式與公式</title>
+<style>
+
+:root{
+  --green:#c3e6a8; --green-d:#2f5d1f;
+  --purple:#7a3fa8; --purple-f:rgba(140,80,200,.30);
+  --blue:#1d6fd8; --blue-f:rgba(40,130,235,.22);
+  --ink:#1f2937; --muted:#5b6575;
+  --orange:#e07a1a; --circ:#3d9a4a;
+  --cjk:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Noto Sans CJK TC','Noto Sans CJK HK','Heiti TC',sans-serif;
+  --math:'Cambria Math','Times New Roman','STIX Two Text','Latin Modern Math','Latin Modern Roman','Noto Serif','DejaVu Serif',serif;
+}
+*{box-sizing:border-box}
+html{margin:0;height:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{margin:0;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto;font-family:var(--cjk);color:var(--ink);background:#eef3f9;font-size:20px;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:4px solid var(--blue)}
+h1{font-size:28px;margin:0;letter-spacing:1px}
+h1 small{font-size:18px;color:var(--muted);font-weight:normal;margin-left:10px}
+.modes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:20px;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;padding:9px 16px;cursor:pointer;min-height:48px;touch-action:manipulation;transition:background .15s}
+button:hover{background:#e8f1fd}
+button:disabled{opacity:.4;cursor:default;background:#fff}
+button.primary{background:var(--blue);color:#fff}
+button.primary:hover{background:#155bb5}
+button.sm{font-size:17px;padding:6px 12px;min-height:42px}
+button.warn{border-color:var(--orange);color:var(--orange)}
+button.warn.primary{background:var(--orange);color:#fff}
+button.okbtn{border-color:var(--green-d);color:var(--green-d)}
+button.okbtn.primary{background:var(--green-d);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:14px 18px;align-items:start}
+@media (max-width:1100px), (orientation:portrait){ main{grid-template-columns:1fr} }
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,60,110,.10);padding:12px 14px;overflow:visible}
+.stagehead{display:flex;flex-direction:column;gap:8px;min-height:72px}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.flag{background:#a9c4ea;color:#fff;padding:6px 28px 6px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%);font-weight:bold;font-size:18px;cursor:pointer;user-select:none}
+.flag.on{background:var(--blue)}
+.caption{font-size:24px;font-weight:bold;line-height:1.35}
+.caption .sub{display:block;font-size:18px;font-weight:normal;color:var(--muted);margin-top:2px}
+svg#stage{width:100%;height:auto;max-height:min(560px,calc(100dvh - 240px));min-height:280px;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;padding-top:8px}
+.panel{overflow:visible;max-height:none}
+.panel h2{font-size:22px;margin:4px 0 10px;color:var(--blue)}
+.panel h3{font-size:18px;margin:12px 0 6px;color:var(--purple)}
+.panel p{margin:6px 0;line-height:1.5}
+.panel ul,.panel ol{margin:6px 0 8px 1.3em;padding:0;line-height:1.55}
+.panel li{margin:3px 0}
+.hidden{display:none !important}
+.m{font-family:var(--math);font-size:1.12em;white-space:nowrap}
+.m .mi{font-style:italic;padding:0 .02em}
+.m .mo{padding:0 .26em}
+.m .mn{font-style:normal}
+.m .mt{font-family:var(--cjk);font-style:normal;font-size:.88em}
+.m .sp{display:inline-block;width:.6em}
+.m .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;padding:0 .14em;line-height:1.05;font-size:.92em}
+.m .frac .num{border-bottom:1.6px solid currentColor;padding:0 .14em 1px;text-align:center}
+.m .frac .den{padding:1px .14em 0;text-align:center}
+.m .sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;padding:0 .06em}
+.m .sqrt .rad{font-style:normal;font-size:1.15em;line-height:1;padding-right:1px}
+.m .sqrt .radic{border-top:1.6px solid currentColor;padding:0 .14em 1px;line-height:1.15}
+.m sup{font-size:.72em;line-height:0}
+.m sub{font-size:.72em}
+.concl{border:3px solid var(--blue);border-radius:14px;padding:10px 12px;background:#f2f7ff;text-align:center;font-size:22px;margin:8px 0;line-height:1.45}
+.concl.green{border-color:var(--green-d);background:#f0f8ea}
+.read{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:20px;align-items:baseline;margin:8px 0}
+.read .v{font-family:var(--math);font-weight:bold;text-align:right}
+.ok{margin-top:10px;padding:10px 12px;border-radius:12px;background:#e6f6e6;color:#1d6b2a;font-weight:bold;font-size:20px;text-align:center;border:2px solid #7cc58a}
+.warn{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff4e8;color:#8a4b00;font-weight:bold;font-size:18px;text-align:center;border:2px solid #e07a1a}
+.info{margin-top:10px;padding:10px 12px;border-radius:12px;background:#eaf3ff;color:#155bb5;font-weight:bold;font-size:18px;text-align:center;border:2px solid #7ab0e8}
+.note{font-size:16px;color:var(--muted)}
+.kbd{font-size:15px;color:var(--muted);text-align:center;margin-top:4px}
+.slider-row{display:grid;grid-template-columns:90px 1fr 56px;gap:8px;align-items:center;margin:8px 0;font-size:17px}
+.slider-row .val{font-family:var(--math);font-weight:bold;text-align:right}
+input[type=range]{width:100%;height:28px;accent-color:var(--blue)}
+.eq{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;padding:4px 0;font-size:22px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:16px;color:var(--muted);margin:8px 0;line-height:1.5}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
+.lbl{font-family:var(--math);font-style:italic;font-weight:bold;font-size:22px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.lbl-cjk{font-family:var(--cjk);font-style:normal;font-weight:bold;font-size:18px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.nlbl{font-family:var(--math);font-style:normal;font-weight:bold;font-size:18px;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.handle{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.handle:active{cursor:grabbing}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+foreignObject.fo-wrap{overflow:visible;pointer-events:none}
+.fo{width:100%;height:100%;display:flex;align-items:center;pointer-events:none;line-height:1.15;white-space:nowrap;font-weight:700}
+.fo-middle{justify-content:center;text-align:center}
+.fo-start{justify-content:flex-start;text-align:left}
+.fo-end{justify-content:flex-end;text-align:right}
+.fo .m{font-size:1em;color:inherit;text-shadow:0 0 5px #fff,0 0 5px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.proof{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:18px;margin:8px 0;align-items:baseline}
+.proof .reason{color:var(--muted);font-size:16px;white-space:nowrap}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.compare .bad{border:2px solid #e07a1a;border-radius:12px;padding:8px;background:#fff8f0}
+.compare .good{border:2px solid #2f5d1f;border-radius:12px;padding:8px;background:#f0f8ea}
+.compare h4{margin:0 0 6px;font-size:17px}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>代數分式的四則運算探究<small>中二數學 · 第5章 代數分式與公式 · 5.2</small></h1>
+  <div class="modes">
+    <button type="button" id="btnModeExplore" class="primary">探究模式</button>
+    <button type="button" id="btnModeDemo">逐步示範</button>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <div class="stagehead">
+      <div class="flags" id="flags"></div>
+      <div class="caption" id="caption"></div>
+    </div>
+    <svg id="stage" viewBox="0 0 1000 560" aria-label="代數分式四則運算探究舞台"></svg>
+    <div class="controls" id="controls"></div>
+    <div class="kbd" id="kbdHint"></div>
+  </section>
+  <aside class="card panel" id="panel"></aside>
+</main>
+<script>
+(function(){
+'use strict';
+const TEXSYM={
+  circ:'°', therefore:'∴', because:'∵', times:'×', cdot:'·', div:'÷',
+  perp:'⊥', parallel:'∥', mid:'∣', ne:'≠', neq:'≠', approx:'≈',
+  le:'≤', ge:'≥', leq:'≤', geq:'≥', lt:'<', gt:'>',
+  angle:'∠', triangle:'△', Gamma:'Γ', ell:'ℓ', pi:'π',
+  infty:'∞', pm:'±', mp:'∓', sim:'∼',
+  quad:'<span class="sp"></span>',
+  leftrightarrow:'↔', Leftrightarrow:'⇔',
+  rightarrow:'→', leftarrow:'←',
+  Rightarrow:'⇒', Leftarrow:'⇐'
+};
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+function tex(src){
+  src=String(src); let i=0,out='';
+  function group(){
+    if(i>=src.length) return '';
+    if(src[i]==='{'){let depth=1,j=i+1;while(j<src.length&&depth){if(src[j]==='{')depth++;else if(src[j]==='}')depth--;j++;}const g=src.slice(i+1,j-1);i=j;return g;}
+    if(src[i]==='\\'){const m=/^\\[a-zA-Z]+/.exec(src.slice(i)); if(m){i+=m[0].length; return m[0];}}
+    return src[i++];
+  }
+  while(i<src.length){
+    const ch=src[i];
+    if(ch==='\\'){
+      const m=/^\\([a-zA-Z]+)/.exec(src.slice(i));
+      if(!m){
+        if(i+1<src.length){
+          const nx=src[i+1]; i+=2;
+          if(nx===','||nx===';'||nx===' '||nx===':') out+='<span class="sp"></span>';
+          else out+='<span class="mn">'+esc(nx)+'</span>';
+        } else i++;
+        continue;
+      }
+      i+=m[0].length;
+      const cmd=m[1];
+      if(cmd==='text'){out+='<span class="mt">'+esc(group())+'</span>';}
+      else if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac'){
+        const a=group(), b=group();
+        out+='<span class="frac"><span class="num">'+tex(a)+'</span><span class="den">'+tex(b)+'</span></span>';
+      }
+      else if(cmd==='sqrt'){
+        out+='<span class="sqrt"><span class="rad">√</span><span class="radic">'+tex(group())+'</span></span>';
+      }
+      else if(cmd==='circ'){out+='<span class="mn">°</span>';}
+      else if(cmd==='left'||cmd==='right'||cmd==='displaystyle'||cmd==='textstyle'||cmd==='bigl'||cmd==='bigr'){
+        if(src[i]==='.'){i++;}
+        else if(src[i]==='('||src[i]===')'||src[i]==='['||src[i]===']'||src[i]==='|'||src[i]==='{'||src[i]==='}'){out+='<span class="mn">'+esc(src[i])+'</span>';i++;}
+      }
+      else if(cmd==='therefore'||cmd==='because'){out+='<span class="mn">'+TEXSYM[cmd]+'</span><span class="sp"></span>';}
+      else out+='<span class="mn">'+(TEXSYM[cmd]||cmd)+'</span>';
+    } else if(ch==='^'){i++;const g=group();out+=(g==='\\circ'||g==='circ')?'<span class="mn">°</span>':'<sup>'+tex(g)+'</sup>';}
+    else if(ch==='_'){i++;out+='<sub>'+tex(group())+'</sub>';}
+    else if(/[A-Za-z]/.test(ch)){out+='<i class="mi">'+ch+'</i>';i++;}
+    else if(/[0-9.]/.test(ch)){let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;out+='<span class="mn">'+src.slice(i,j)+'</span>';i=j;}
+    else if('=+-<>'.indexOf(ch)>=0){out+='<span class="mo">'+(ch==='-'?'−':esc(ch))+'</span>';i++;}
+    else if(ch===' '){i++;}
+    else {out+='<span class="mn">'+esc(ch)+'</span>';i++;}
+  }
+  return out;
+}
+function renderTex(root){(root||document).querySelectorAll('[data-tex]').forEach(e=>{e.innerHTML=tex(e.getAttribute('data-tex'));});}
+function M(src){return '<span class="m" data-tex="'+escAttr(src)+'"></span>';}
+function estimateTexW(src, size){
+  const plain=String(src)
+    .replace(/\\text\{([^}]*)\}/g, function(_,t){return t;})
+    .replace(/\\[a-zA-Z]+/g,'X')
+    .replace(/[{}^_]/g,'');
+  let w=0;
+  for(const ch of plain){
+    w += (ch.charCodeAt(0)>127 ? 1.05 : 0.64) * size;
+  }
+  return Math.max(40, Math.ceil(w)+28);
+}
+function svgTex(x, y, texSrc, opts){
+  opts=opts||{};
+  const size=opts.size||22;
+  const color=opts.color||'#1f2937';
+  const anchor=opts.anchor||'middle';
+  const h=opts.h||Math.round(size*1.75);
+  const w=opts.w||estimateTexW(texSrc,size);
+  let foX=x;
+  if(anchor==='middle') foX=x-w/2;
+  else if(anchor==='end') foX=x-w;
+  const fo=el('foreignObject',{
+    x:foX, y:y-h/2, width:w, height:h,
+    class:'fo-wrap', overflow:'visible'
+  });
+  if(opts.opacity!=null && opts.opacity!==1) fo.setAttribute('opacity', String(opts.opacity));
+  const div=document.createElement('div');
+  div.className='fo fo-'+anchor;
+  div.style.color=color;
+  div.style.fontSize=size+'px';
+  const span=document.createElement('span');
+  span.className='m';
+  span.setAttribute('data-tex', texSrc);
+  div.appendChild(span);
+  fo.appendChild(div);
+  (opts.parent||svg).appendChild(fo);
+  renderTex(fo);
+  return fo;
+}
+const svg=document.getElementById('stage');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,kids){
+  const n=document.createElementNS(NS,tag);
+  if(attrs) for(const k in attrs){
+    if(k==='textContent') n.textContent=attrs[k];
+    else if(k==='class'||k==='className') n.setAttribute('class',attrs[k]);
+    else if(k==='innerHTML') n.innerHTML=attrs[k];
+    else if(attrs[k]!==undefined&&attrs[k]!==null) n.setAttribute(k,attrs[k]);
+  }
+  if(kids) kids.forEach(c=>n.appendChild(c));
+  return n;
+}
+function clearSvg(){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function sliderRow(id,label,min,max,step,val){
+  return '<div class="slider-row"><span>'+label+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><span class="val m" id="'+id+'v" data-tex="'+val+'"></span></div>';
+}
+function bindSlider(id,fn){
+  const inp=document.getElementById(id); if(!inp) return;
+  const sync=()=>{const v=parseFloat(inp.value); const lab=document.getElementById(id+'v'); if(lab){lab.setAttribute('data-tex',String(v));renderTex(lab.parentNode);} fn(v); redraw();};
+  inp.oninput=sync;
+}
+
+
+
+const state={
+  view:'explore',
+  page:'mul',
+  mulKind:'mul',
+  mulStep:0,
+  sameStep:0,
+  diffStep:0,
+  signStep:0,
+  demoI:0,
+  playing:false
+};
+let playTimer=null;
+function stopPlay(){state.playing=false;if(playTimer){clearInterval(playTimer);playTimer=null;}}
+
+const DEMO=[
+  {flag:'① 乘法', title:'分子乘分子、分母乘分母',
+   say:'宜先消去公因式。例：'+M('\\frac{2x}{5y}')+M('\\times')+M('\\frac{15y^2}{8x}')+M('=')+M('\\frac{3y}{4}')+'。',
+   eq:'\\frac{2x}{5y}\\times\\frac{15y^2}{8x}=\\frac{3y}{4}', page:'mul'},
+  {flag:'② 除法', title:'乘以除數的倒數',
+   say:M('\\frac{3a}{4b^2}')+M('\\div')+M('\\frac{9a^2}{8b}')+M('=')+M('\\frac{2}{3ab}')+'。',
+   eq:'\\frac{3a}{4b^2}\\div\\frac{9a^2}{8b}=\\frac{2}{3ab}', page:'mul'},
+  {flag:'③ 同分母', title:'分子加減、分母不變',
+   say:M('\\frac{5}{x+2}')+M('+')+M('\\frac{3}{x+2}')+M('=')+M('\\frac{8}{x+2}')+'。',
+   eq:'\\frac{5}{x+2}+\\frac{3}{x+2}=\\frac{8}{x+2}', page:'same'},
+  {flag:'④ 通分', title:'異分母先擴分使分母相同',
+   say:'不可把分母直接相加。用 '+M('\\text{L.C.M.}')+' 通分後再加減。',
+   eq:'\\frac{2}{x}+\\frac{3}{2x}=\\frac{4}{2x}+\\frac{3}{2x}=\\frac{7}{2x}', page:'diff'},
+  {flag:'⑤ 符號', title:'注意 '+M('1-x=-(x-1)'),
+   say:M('\\frac{3}{1-x}')+M('=')+M('-\\frac{3}{x-1}')+'，所以 '+M('\\frac{4}{x-1}')+M('+')+M('\\frac{3}{1-x}')+M('=')+M('\\frac{1}{x-1}')+'。',
+   eq:'\\frac{4}{x-1}+\\frac{3}{1-x}=\\frac{1}{x-1}', page:'sign'},
+  {flag:'⑥ 小結', title:'四則運算要點',
+   say:'乘：先約公因式；除：改乘倒數；加減：先通分。注意 '+M('1-x=-(x-1)')+'。',
+   eq:'\\text{乘除宜先約；加減先通分}'}
+];
+
+function setFlags(){
+  const box=document.getElementById('flags');
+  if(state.view==='demo'){
+    box.innerHTML=DEMO.map((d,i)=>'<div class="flag'+(i===state.demoI?' on':'')+'" data-demo="'+i+'">'+d.flag+'</div>').join('');
+    box.querySelectorAll('.flag').forEach(f=>{f.onclick=()=>{state.demoI=+f.dataset.demo;stopPlay();redraw();};});
+  } else {
+    const pages=[{id:'mul',lab:'① 乘除'},{id:'same',lab:'② 同分母'},{id:'diff',lab:'③ 通分'},{id:'sign',lab:'④ 變號'}];
+    box.innerHTML=pages.map(p=>'<div class="flag'+(state.page===p.id?' on':'')+'" data-page="'+p.id+'">'+p.lab+'</div>').join('');
+    box.querySelectorAll('.flag').forEach(f=>{f.onclick=()=>{state.page=f.dataset.page;redraw();};});
+  }
+}
+function setModeButtons(){
+  document.getElementById('btnModeExplore').classList.toggle('primary', state.view==='explore');
+  document.getElementById('btnModeDemo').classList.toggle('primary', state.view==='demo');
+}
+document.getElementById('btnModeExplore').onclick=()=>{state.view='explore';stopPlay();redraw();};
+document.getElementById('btnModeDemo').onclick=()=>{state.view='demo';stopPlay();redraw();};
+
+function drawMul(){
+  clearSvg();
+  const isMul=state.mulKind==='mul';
+  svgTex(500,36,isMul?'\\text{乘法：先消去公因式}':'\\text{除法：乘以倒數}',{size:24,color:'#1f2937',w:560});
+  const steps=isMul?[
+    '\\frac{2x}{5y}\\times\\frac{15y^2}{8x}',
+    '=\\frac{2x\\cdot 15y^2}{5y\\cdot 8x}',
+    '=\\frac{3y}{4}'
+  ]:[
+    '\\frac{3a}{4b^2}\\div\\frac{9a^2}{8b}',
+    '=\\frac{3a}{4b^2}\\times\\frac{8b}{9a^2}',
+    '=\\frac{2}{3ab}'
+  ];
+  steps.forEach((s,i)=>{
+    const on=i<=state.mulStep;
+    svgTex(500,140+i*90,s,{size:i===2&&on?34:28,color:on?'#1d6fd8':'#9aa3b2',w:720,opacity:on?1:0.35});
+  });
+  if(isMul&&state.mulStep>=1){
+    svg.appendChild(el('rect',{x:120,y:420,width:760,height:90,rx:14,fill:'#eef7e6',stroke:'#2f5d1f','stroke-width':2}));
+    svgTex(500,465,'\\text{約去公因式後得 }\\frac{3y}{4}',{size:22,color:'#2f5d1f',w:560});
+  }
+}
+
+function drawSame(){
+  clearSvg();
+  svgTex(500,36,'\\text{同分母：分子加減，分母不變}',{size:24,color:'#1f2937',w:640});
+  svg.appendChild(el('rect',{x:80,y:100,width:360,height:160,rx:16,fill:'#eaf3ff',stroke:'#1d6fd8','stroke-width':2.5}));
+  svg.appendChild(el('rect',{x:560,y:100,width:360,height:160,rx:16,fill:'#eaf3ff',stroke:'#1d6fd8','stroke-width':2.5}));
+  svgTex(260,160,'\\frac{5}{x+2}',{size:32,color:'#1d6fd8',w:200});
+  svgTex(740,160,'\\frac{3}{x+2}',{size:32,color:'#1d6fd8',w:200});
+  svgTex(500,180,'+',{size:40,color:'#e07a1a',w:50});
+  const steps=['\\frac{5}{x+2}+\\frac{3}{x+2}','=\\frac{5+3}{x+2}','=\\frac{8}{x+2}'];
+  steps.forEach((s,i)=>{
+    const on=i<=state.sameStep;
+    svgTex(500,320+i*70,s,{size:26,color:on?'#2f5d1f':'#9aa3b2',w:700,opacity:on?1:0.35});
+  });
+}
+
+function drawDiff(){
+  clearSvg();
+  svgTex(500,32,'\\text{異分母：先通分（}\\text{L.C.M.}\\text{）}',{size:24,color:'#1f2937',w:560});
+  svg.appendChild(el('rect',{x:40,y:70,width:440,height:200,rx:16,fill:'#fff8f0',stroke:'#e07a1a','stroke-width':3}));
+  svgTex(260,110,'\\text{錯誤：分母直接相加}',{size:20,color:'#e07a1a',w:360});
+  svgTex(260,180,'\\frac{2}{x}+\\frac{3}{2x}\\ne\\frac{5}{3x}',{size:22,color:'#c0392b',w:400});
+  svgTex(260,240,'\\text{不可以這樣！}',{size:20,color:'#c0392b',w:280});
+  svg.appendChild(el('rect',{x:520,y:70,width:440,height:200,rx:16,fill:'#eef7e6',stroke:'#2f5d1f','stroke-width':3}));
+  svgTex(740,110,'\\text{正確：通分到 }2x',{size:20,color:'#2f5d1f',w:360});
+  svgTex(740,180,'\\frac{2}{x}=\\frac{4}{2x}',{size:22,color:'#2f5d1f',w:280});
+  svgTex(740,240,'\\frac{4}{2x}+\\frac{3}{2x}=\\frac{7}{2x}',{size:22,color:'#2f5d1f',w:360});
+  svgTex(500,310,'\\text{色條表示：同一分母才能相加}',{size:20,color:'#5b6575',w:520});
+  svg.appendChild(el('rect',{x:100,y:350,width:800,height:36,rx:8,fill:'#a8c8f0',stroke:'#1d6fd8','stroke-width':2}));
+  if(state.diffStep>=1){
+    svgTex(430,368,'\\frac{4}{2x}',{size:22,color:'#0f3f86',w:120});
+    svgTex(620,368,'\\text{（由 }\\frac{2}{x}\\text{ 擴分）}',{size:20,color:'#0f3f86',w:240});
+  } else {
+    svgTex(500,368,'\\frac{2}{x}',{size:22,color:'#0f3f86',w:160});
+  }
+  svg.appendChild(el('rect',{x:100,y:410,width:800,height:36,rx:8,fill:'#d4b3ef',stroke:'#7a3fa8','stroke-width':2}));
+  svgTex(500,428,'\\frac{3}{2x}',{size:22,color:'#5a237f',w:200});
+  if(state.diffStep>=2){
+    svg.appendChild(el('rect',{x:100,y:480,width:800,height:40,rx:8,fill:'#c3e6a8',stroke:'#2f5d1f','stroke-width':2}));
+    svgTex(500,500,'\\frac{7}{2x}',{size:22,color:'#2f5d1f',w:200});
+  }
+}
+
+function drawSign(){
+  clearSvg();
+  svgTex(500,36,'1-x=-(x-1)',{size:28,color:'#1f2937',w:400});
+  const steps=[
+    '\\frac{4}{x-1}+\\frac{3}{1-x}',
+    '\\frac{3}{1-x}=\\frac{3}{-(x-1)}=-\\frac{3}{x-1}',
+    '\\frac{4}{x-1}-\\frac{3}{x-1}',
+    '=\\frac{1}{x-1}'
+  ];
+  steps.forEach((s,i)=>{
+    const on=i<=state.signStep;
+    svgTex(500,120+i*90,s,{size:i===3&&on?34:26,color:on?'#1d6fd8':'#9aa3b2',w:780,opacity:on?1:0.35});
+  });
+}
+
+function drawStage(){
+  if(state.view==='demo'){
+    const step=DEMO[state.demoI];
+    if(step.page==='mul'){state.mulKind=state.demoI===1?'div':'mul';state.mulStep=2;drawMul();return;}
+    if(step.page==='same'){state.sameStep=2;drawSame();return;}
+    if(step.page==='diff'){state.diffStep=2;drawDiff();return;}
+    if(step.page==='sign'){state.signStep=3;drawSign();return;}
+    clearSvg();svgTex(500,240,step.eq,{size:28,color:'#1f2937',w:820});return;
+  }
+  if(state.page==='mul') drawMul();
+  else if(state.page==='same') drawSame();
+  else if(state.page==='diff') drawDiff();
+  else drawSign();
+}
+
+function panelExplore(){
+  const p=document.getElementById('panel');
+  if(state.page==='mul'){
+    p.innerHTML='<h2>① 乘法與除法</h2>'
+      +'<p><strong>乘法</strong>：分子相乘、分母相乘，宜先消去公因式。</p>'
+      +'<p><strong>除法</strong>：乘以除數的倒數。乘除混合由<strong>左至右</strong>。</p>'
+      +'<div class="chiprow">'
+      +'<button type="button" class="sm'+(state.mulKind==='mul'?' primary':'')+'" id="bMul">乘法例</button>'
+      +'<button type="button" class="sm'+(state.mulKind==='div'?' primary':'')+'" id="bDiv">除法例</button></div>'
+      +'<div class="chiprow"><button type="button" class="sm" id="bPrev">上一步</button><button type="button" class="sm primary" id="bNext">下一步</button><button type="button" class="sm" id="bReset">↺ 重設</button></div>'
+      +'<div class="eq">'+M('\\frac{2x}{5y}\\times\\frac{15y^2}{8x}=\\frac{3y}{4}')+'</div>'
+      +'<div class="eq">'+M('\\frac{3a}{4b^2}\\div\\frac{9a^2}{8b}=\\frac{2}{3ab}')+'</div>'
+      +'<div class="info">理由：（公因式）</div>';
+    document.getElementById('bMul').onclick=()=>{state.mulKind='mul';state.mulStep=0;redraw();};
+    document.getElementById('bDiv').onclick=()=>{state.mulKind='div';state.mulStep=0;redraw();};
+    document.getElementById('bPrev').onclick=()=>{state.mulStep=Math.max(0,state.mulStep-1);redraw();};
+    document.getElementById('bNext').onclick=()=>{state.mulStep=Math.min(2,state.mulStep+1);redraw();};
+    document.getElementById('bReset').onclick=()=>{state.mulStep=0;redraw();};
+  } else if(state.page==='same'){
+    p.innerHTML='<h2>② 同分母加減</h2><p>分子相加或相減，分母不變，再化簡。</p>'
+      +'<div class="eq">'+M('\\frac{5}{x+2}+\\frac{3}{x+2}=\\frac{8}{x+2}')+'</div>'
+      +'<div class="chiprow"><button type="button" class="sm" id="bPrev">上一步</button><button type="button" class="sm primary" id="bNext">下一步</button><button type="button" class="sm" id="bReset">↺ 重設</button></div>';
+    document.getElementById('bPrev').onclick=()=>{state.sameStep=Math.max(0,state.sameStep-1);redraw();};
+    document.getElementById('bNext').onclick=()=>{state.sameStep=Math.min(2,state.sameStep+1);redraw();};
+    document.getElementById('bReset').onclick=()=>{state.sameStep=0;redraw();};
+  } else if(state.page==='diff'){
+    p.innerHTML='<h2>③ 異分母通分</h2><p>先擴分使分母相同（可用 '+M('\\text{L.C.M.}')+'），再加減。</p>'
+      +'<div class="warn">不可把分母直接相加！</div>'
+      +'<div class="eq">'+M('\\frac{2}{x}+\\frac{3}{2x}=\\frac{7}{2x}')+'</div>'
+      +'<div class="chiprow"><button type="button" class="sm" id="bPrev">上一步</button><button type="button" class="sm primary" id="bNext">下一步</button><button type="button" class="sm" id="bReset">↺ 重設</button></div>'
+      +'<div class="ok">通分後分母都是 '+M('2x')+'</div>';
+    document.getElementById('bPrev').onclick=()=>{state.diffStep=Math.max(0,state.diffStep-1);redraw();};
+    document.getElementById('bNext').onclick=()=>{state.diffStep=Math.min(2,state.diffStep+1);redraw();};
+    document.getElementById('bReset').onclick=()=>{state.diffStep=0;redraw();};
+  } else {
+    p.innerHTML='<h2>④ 注意 '+M('1-x=-(x-1)')+'</h2><p>常用來使兩個分母變成相同。</p>'
+      +'<div class="eq">'+M('\\frac{4}{x-1}+\\frac{3}{1-x}=\\frac{1}{x-1}')+'</div>'
+      +'<div class="chiprow"><button type="button" class="sm" id="bPrev">上一步</button><button type="button" class="sm primary" id="bNext">下一步</button><button type="button" class="sm" id="bReset">↺ 重設</button></div>'
+      +'<div class="info">'+M('\\frac{3}{1-x}=-\\frac{3}{x-1}')+'</div>';
+    document.getElementById('bPrev').onclick=()=>{state.signStep=Math.max(0,state.signStep-1);redraw();};
+    document.getElementById('bNext').onclick=()=>{state.signStep=Math.min(3,state.signStep+1);redraw();};
+    document.getElementById('bReset').onclick=()=>{state.signStep=0;redraw();};
+  }
+}
+
+function panelDemo(){
+  const step=DEMO[state.demoI];
+  const p=document.getElementById('panel');
+  p.innerHTML='<h2>逐步示範 <span class="note">'+(state.demoI+1)+'／'+DEMO.length+'</span></h2>'
+    +'<div class="caption">'+step.title+'</div><p>'+step.say+'</p><div class="eq">'+M(step.eq)+'</div>'
+    +'<div class="controls" style="justify-content:flex-start;padding-top:12px">'
+    +'<button type="button" class="sm" id="btnPrev"'+(state.demoI<=0?' disabled':'')+'>上一步</button>'
+    +'<button type="button" class="sm primary" id="btnNext"'+(state.demoI>=DEMO.length-1?' disabled':'')+'>下一步</button>'
+    +'<button type="button" class="sm" id="btnPlay">'+(state.playing?'⏸ 暫停':'▶ 播放')+'</button>'
+    +'<button type="button" class="sm" id="btnResetDemo">↺ 重設</button></div>'
+    +'<p class="note">播放約 2.5 秒一步；可隨時暫停，用上一步／下一步自行調節。</p>';
+  document.getElementById('btnPrev').onclick=()=>{stopPlay();state.demoI=Math.max(0,state.demoI-1);redraw();};
+  document.getElementById('btnNext').onclick=()=>{stopPlay();state.demoI=Math.min(DEMO.length-1,state.demoI+1);redraw();};
+  document.getElementById('btnResetDemo').onclick=()=>{stopPlay();state.demoI=0;redraw();};
+  document.getElementById('btnPlay').onclick=()=>{
+    if(state.playing){stopPlay();redraw();return;}
+    state.playing=true;redraw();
+    playTimer=setInterval(()=>{ if(state.demoI>=DEMO.length-1){stopPlay();redraw();return;} state.demoI++; redraw(); },2500);
+  };
+}
+
+function setControls(){
+  const c=document.getElementById('controls');
+  if(state.view==='demo'){c.innerHTML='';return;}
+  c.innerHTML='<button type="button" class="sm" id="cPrev">上一步</button><button type="button" class="sm primary" id="cNext">下一步</button>';
+  document.getElementById('cPrev').onclick=()=>{
+    if(state.page==='mul') state.mulStep=Math.max(0,state.mulStep-1);
+    else if(state.page==='same') state.sameStep=Math.max(0,state.sameStep-1);
+    else if(state.page==='diff') state.diffStep=Math.max(0,state.diffStep-1);
+    else state.signStep=Math.max(0,state.signStep-1);
+    redraw();
+  };
+  document.getElementById('cNext').onclick=()=>{
+    if(state.page==='mul') state.mulStep=Math.min(2,state.mulStep+1);
+    else if(state.page==='same') state.sameStep=Math.min(2,state.sameStep+1);
+    else if(state.page==='diff') state.diffStep=Math.min(2,state.diffStep+1);
+    else state.signStep=Math.min(3,state.signStep+1);
+    redraw();
+  };
+}
+function setCaption(){
+  const cap=document.getElementById('caption');
+  if(state.view==='demo'){
+    const s=DEMO[state.demoI];
+    cap.innerHTML=s.title+'<span class="sub">逐步示範 · 第 '+(state.demoI+1)+' 步</span>';
+  } else {
+    const map={mul:'乘法和除法',same:'同分母加減',diff:'異分母通分',sign:'用 '+M('1-x=-(x-1)')+' 統一分母'};
+    cap.innerHTML=map[state.page]+'<span class="sub">探究模式 · 逐步調節</span>';
+  }
+}
+function setKbd(){
+  document.getElementById('kbdHint').innerHTML=state.view==='demo'
+    ? '鍵盤：← → 上一步／下一步 · 空白鍵播放／暫停'
+    : '鍵盤：← → 切換分頁 · 空白鍵下一步';
+}
+function redraw(){
+  setFlags();setModeButtons();setCaption();setControls();setKbd();
+  drawStage();
+  if(state.view==='demo') panelDemo(); else panelExplore();
+  renderTex(document.getElementById('panel'));
+  renderTex(document.getElementById('caption'));
+  renderTex(document.getElementById('kbdHint'));
+}
+document.addEventListener('keydown', e=>{
+  if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')) return;
+  if(state.view==='demo'){
+    if(e.key==='ArrowRight'){e.preventDefault();stopPlay();state.demoI=Math.min(DEMO.length-1,state.demoI+1);redraw();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();state.demoI=Math.max(0,state.demoI-1);redraw();}
+    else if(e.key===' '){e.preventDefault();const b=document.getElementById('btnPlay'); if(b) b.click();}
+  } else {
+    const pages=['mul','same','diff','sign'];
+    const idx=pages.indexOf(state.page);
+    if(e.key==='ArrowRight'){e.preventDefault();state.page=pages[Math.min(pages.length-1,idx+1)];redraw();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();state.page=pages[Math.max(0,idx-1)];redraw();}
+    else if(e.key===' '){e.preventDefault();const b=document.getElementById('cNext'); if(b) b.click();}
+  }
+});
+function applySnap(id){
+  const map={btnModeDemo:()=>{state.view='demo';state.demoI=0;},btnModeExplore:()=>{state.view='explore';}};
+  if(map[id]){map[id]();redraw();return;}
+  const b=document.getElementById(id); if(b) b.click();
+}
+(function init(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('mode')==='demo'){
+    state.view='demo';
+    const st=parseInt(q.get('step'),10);
+    if(!isNaN(st)&&st>=1&&st<=DEMO.length) state.demoI=st-1;
+  } else {
+    state.view='explore';
+    const page=q.get('page')||q.get('tab');
+    if(['mul','same','diff','sign'].indexOf(page)>=0) state.page=page;
+    if(page==='1'||page==='A') state.page='mul';
+    if(page==='2'||page==='B') state.page='same';
+    if(page==='3'||page==='C') state.page='diff';
+    if(page==='4'||page==='D') state.page='sign';
+    const sq=parseInt(q.get('s'),10);
+    if(!isNaN(sq)&&sq>=0){ state.mulStep=Math.min(2,sq); state.sameStep=Math.min(2,sq); state.diffStep=Math.min(2,sq); state.signStep=Math.min(3,sq); }
+    if(q.get('kind')==='div') state.mulKind='div';
+  }
+  redraw();
+  const snap=q.get('snap'); if(snap) applySnap(snap);
+})();
+window.opsExplore={state:()=>({...state}), applySnap, redraw};
+
+})();
+</script>
+</body>
+</html>
